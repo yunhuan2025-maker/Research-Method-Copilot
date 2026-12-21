@@ -1,3 +1,4 @@
+// RMC modification: Research Method Copilot branding and interface copy.
 "use client";
 
 import { useEffect, useState } from "react";
@@ -59,11 +60,11 @@ export default function SessionLoadingView({
       {/* Logo + spinner (or the failure mark) */}
       <div className="flex items-center gap-3">
         <img
-          src="/brand/black-logo.png"
-          alt="DeepTutor"
+          src="/brand/rmc.svg"
+          alt="Research Method Copilot"
           width={32}
           height={32}
-          className="h-8 w-8 select-none dark:invert"
+          className="h-8 w-8 select-none"
           draggable={false}
         />
         {failed ? (

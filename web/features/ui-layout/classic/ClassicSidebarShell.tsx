@@ -1,3 +1,4 @@
+// RMC modification: Research Method Copilot branding and interface copy.
 "use client";
 
 // Classic UI snapshot — web/components/sidebar/SidebarShell.tsx as it ships on
@@ -189,12 +190,12 @@ export function ClassicSidebarShell({
           <Link
             href="/"
             prefetch={false}
-            aria-label="DeepTutor"
+            aria-label="Research Method Copilot"
             className="flex items-center justify-center transition-opacity duration-150 group-hover/sb:opacity-0"
           >
             <Image
-              src="/brand/color-logo.png"
-              alt="DeepTutor"
+              src="/brand/rmc.svg"
+              alt="Research Method Copilot"
               width={22}
               height={22}
               className="h-[22px] w-[22px] rounded-md"
@@ -257,20 +258,13 @@ export function ClassicSidebarShell({
       <div className="flex h-[52px] shrink-0 items-center justify-between px-4">
         <Link href="/" prefetch={false} className="group flex items-center gap-1.5">
           <Image
-            src="/brand/color-logo.png"
-            alt="DeepTutor"
+            src="/brand/rmc.svg"
+            alt="Research Method Copilot"
             width={22}
             height={22}
             className="h-[22px] w-[22px] transition-transform duration-200 group-hover:scale-105"
           />
-          <Image
-            src="/brand/color-word.png"
-            alt="DeepTutor"
-            width={1200}
-            height={310}
-            priority
-            className="h-[22px] w-auto transition-transform duration-200 group-hover:scale-105"
-          />
+          <span aria-hidden="true" className="whitespace-nowrap text-sm font-semibold tracking-tight">Method Copilot</span>
         </Link>
         {/* The rail is a desktop affordance; in the drawer the scrim and the
             top-bar toggle already own "make this go away". */}

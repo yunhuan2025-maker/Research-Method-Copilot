@@ -1,3 +1,4 @@
+// RMC modification: Research Method Copilot branding and interface copy.
 import type { Metadata, Viewport } from "next";
 import { Geist, Lora } from "next/font/google";
 import "./globals.css";
@@ -28,15 +29,9 @@ const fontSerif = Lora({
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export const metadata: Metadata = {
-  title: "DeepTutor",
-  description: "Agent-native intelligent learning companion",
-  icons: {
-    icon: [
-      { url: "/brand/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/brand/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    apple: "/brand/apple-touch-icon.png",
-  },
+  title: "Research Method Copilot · RMC",
+  description: "Explore R functions, trace evidence to source lines and adapt research code.",
+  icons: { icon: "/brand/rmc.svg" },
 };
 
 export default function RootLayout({

@@ -1,3 +1,4 @@
+// RMC modification: Research Method Copilot branding and interface copy.
 'use client'
 
 import Image from 'next/image'
@@ -18,7 +19,7 @@ export function WorkspaceGlyph({ name, general, size = 22 }: { name: string; gen
   if (general)
     return (
       <span aria-hidden className="dt-workspace-glyph is-general" style={{ width: size, height: size }}>
-        <Image src="/brand/color-logo.png" alt="" width={size} height={size} className="h-full w-full object-contain" />
+        <Image src="/brand/rmc.svg" alt="" width={size} height={size} className="h-full w-full object-contain" />
       </span>
     )
   let hash = 0
@@ -115,7 +116,7 @@ export function WorkspaceMenu({
           className="dt-workspace-trigger"
         >
           <WorkspaceGlyph name={currentName} general={!active} />
-          <span className="min-w-0 flex-1 truncate text-left">{currentName}</span>
+          <span className="min-w-0 flex-1 truncate text-left">{active ? currentName : 'RMC · ' + currentName}</span>
           <ChevronDown size={14} strokeWidth={1.8} className="shrink-0 opacity-60" />
         </button>
       )}

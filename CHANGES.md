@@ -8,6 +8,12 @@ The public README and synthetic evaluation material are documentation and test a
 
 ## Release packaging
 
-This preview is an independent source snapshot, not a copy of the private Git history. Internal RMC planning and operations documents are excluded. The original README is preserved as UPSTREAM_README.md. Upstream GitHub Actions workflows are preserved under docs-for-dev/upstream-workflows/ (not active in this repository) to avoid running upstream release/CI automation on the portfolio repository. Four adapted source/test files have prominent RMC change notices; the notices do not change execution behavior.
+This preview is an independent source snapshot, not a copy of the private Git history. Internal RMC planning and operations documents are excluded. The original README is preserved as UPSTREAM_README.md. Upstream GitHub Actions workflows are preserved under docs-for-dev/upstream-workflows/ (not active in this repository) to avoid running upstream release/CI automation on the portfolio repository. Four adapted backend and test files have prominent RMC change notices; the notices do not change execution behavior.
 
 The release attributes enforce LF for hashed R fixtures and truth JSONL to preserve SHA-256 across Windows/Linux checkout.
+
+## RMC Web identity and bilingual documentation
+
+The RMC preview adds a project mark, page metadata, a research-oriented Chat greeting and branding in the mobile, sidebar, workspace and session loading views. Corresponding edits cover the English and Chinese app catalogs, the private Web package name and its root lockfile entries. Dependencies, upstream Python imports, CLI commands and runtime configuration names are unchanged.
+
+[English](README.md) and [简体中文](README.zh-CN.md) include a local parse-and-readback walkthrough and link to the same synthetic acceptance records. The prebuilt upstream container does not include these Web source edits.

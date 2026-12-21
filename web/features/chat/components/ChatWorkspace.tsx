@@ -1,3 +1,4 @@
+// RMC modification: Research Method Copilot branding and interface copy.
 "use client";
 
 import { COMMAND_CONFIRMATION_FAILED } from "@/features/chat/transport/command-delivery";
@@ -798,42 +799,6 @@ export default function ChatWorkspace() {
       cancelled = true;
     };
   }, [state.isStreaming, hasMessages, state.sessionId, state.messages.length]);
-  // Time-of-day greeting: seeded once on mount from the user's local clock so
-  // the heading stays stable while they're on the page. State (not useMemo)
-  // because the random pick would otherwise mismatch SSR ↔ client hydration.
-  const [welcomeGreeting, setWelcomeGreeting] = useState<string>(
-    "What would you like to learn?",
-  );
-  useEffect(() => {
-    const hour = new Date().getHours();
-    let bucket: string[];
-    if (hour >= 5 && hour < 12) {
-      bucket = [
-        "Good morning.",
-        "Morning — let's learn something.",
-        "What would you like to learn?",
-      ];
-    } else if (hour >= 12 && hour < 17) {
-      bucket = [
-        "Good afternoon.",
-        "Afternoon — what's on your mind?",
-        "What would you like to learn?",
-      ];
-    } else if (hour >= 17 && hour < 22) {
-      bucket = [
-        "Good evening.",
-        "Evening — what shall we explore?",
-        "What would you like to learn?",
-      ];
-    } else {
-      bucket = [
-        "It's late today.",
-        "Burning the midnight oil?",
-        "What would you like to learn?",
-      ];
-    }
-    setWelcomeGreeting(bucket[Math.floor(Math.random() * bucket.length)]);
-  }, []);
   const firstUserTitle = useMemo(
     () =>
       state.messages
@@ -2757,17 +2722,13 @@ export default function ChatWorkspace() {
                 // Clipped rather than pushed under the header when a short
                 // window leaves the greeting no room.
                 <div className="flex w-full flex-1 min-h-0 items-end justify-center overflow-hidden pb-14 animate-fade-in px-6">
-                  <div className="w-full max-w-[960px] flex items-center justify-center gap-4">
-                    <img
-                      src="/brand/black-logo.png"
-                      alt="DeepTutor"
-                      width={40}
-                      height={40}
-                      className="h-10 w-10 select-none dark:invert"
-                      draggable={false}
-                    />
-                    <h1 className="font-serif text-[40px] font-medium leading-[1.1] tracking-[-0.015em] text-[var(--foreground)]">
-                      {t(welcomeGreeting)}
+                  <div className="flex w-full max-w-[960px] flex-col items-center gap-3 text-center">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[var(--muted-foreground)]">
+                      <img src="/brand/rmc.svg" alt="" width={28} height={28} draggable={false} />
+                      Research Method Copilot
+                    </div>
+                    <h1 className="font-serif text-2xl font-medium leading-tight tracking-tight text-[var(--foreground)] sm:text-4xl">
+                      {t("Which R function would you like to explore?")}
                     </h1>
                   </div>
                 </div>

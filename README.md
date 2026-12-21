@@ -1,58 +1,105 @@
-# Research Method Copilot (RMC) v2.0 Preview
+# Research Method Copilot · RMC
 
-Research Method Copilot helps researchers trace an R function back to its original lines and adapt it with Chat. It extends [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) with R syntax-aware retrieval, constrained semantic indexing and source verification.
+**English** · [简体中文](README.zh-CN.md) · v2.0 Preview
 
-**Try the [calibration example](#synthetic-example).** The generated function passed an AST check and all nine [isolated runtime assertions](evaluation/n4/STATIC_RESULT.md). The multi-question retrieval and generation benchmark is pending.
+**Find the R code behind a method, check the exact lines, then ask for a targeted change.** RMC helps researchers and graduate students reuse R code with a record of where the answer came from.
+
+[Explore the R implementation](deeptutor/services/code_rag/) · [Inspect the parsed units](evaluation/n5/static_units.json#L318-L390) · [Check the runtime record](evaluation/n4/runtime-result.json)
+
+## What happens at the cutoff?
+
+> Does equality count? Show the source. Rename the function to `rmc_calibration_gate_v2`, change the default to `20L`, and keep caller overrides and both output labels.
+
+Here is the change from the [synthetic source, lines 3–6](evaluation/n5/corpus/rmc-calibration.r#L3-L6) to the [Chat candidate](evaluation/n4/candidate.R).
+
+```diff
+-rmc_calibration_gate <- function(reading, cutoff = 17L) {
++rmc_calibration_gate_v2 <- function(reading, cutoff = 20L) {
+   if (reading >= cutoff) return("RMC-KITE-592")
+   "HOLD"
+ }
+```
+
+**Yes.** Line 4 uses `>=`. With the new default, `f(19)` returned `HOLD`, `f(20)` returned `RMC-KITE-592`, and `f(18, 17L)` still returned `RMC-KITE-592`. One AST check and nine isolated runtime assertions passed for this candidate. [See all cases, including NA](evaluation/n4/STATIC_RESULT.md).
+
+### Trace the evidence locally
+
+Run this from the repository root in PowerShell with Python 3.11–3.14 and Rscript on PATH, or set `RMC_RSCRIPT` to its full path. This reads a synthetic file through the actual parser. It needs no model, API key or index and never evaluates the input script.
+
+```powershell
+@'
+from pathlib import Path
+import os
+from deeptutor.services.code_rag import parse_r_file, read_original
+
+root = Path("evaluation/n5/corpus")
+result = parse_r_file(root, "rmc-calibration.r", rscript=os.getenv("RMC_RSCRIPT", "Rscript"))
+if result.status != "ok":
+    raise SystemExit(result.detail)
+for unit in result.units:
+    print(unit.kind, unit.unit_id[:8], unit.span.start_line, unit.span.end_line)
+    for fact in unit.facts:
+        if fact.kind in ("default", "comparison"):
+            print(f"  L{fact.line}  {fact.text}")
+    if unit.kind == "function":
+        print(read_original(root, unit))
+'@ | python -B -
+```
+
+The function `98d8909a…` covers lines 3–6. Its child `952ea7d5…` covers line 4. Both carry the comparison, so two matching nodes can refer to the same evidence. The demo checks the file hash before reading the function back. In a KB the reader uses a pinned snapshot.
+
+## RMC implementation
+
+| Engineering problem | What RMC adds | Source |
+|---|---|---|
+| Keep a function and its branch connected | Map the R parse tree to `CodeUnit` records with identity, parent, span and `CodeFact` entries. | [Parser](deeptutor/services/code_rag/r_parser.py) · [Source model](deeptutor/services/code_rag/source.py) |
+| Keep an explanation tied to observable code | Let the model select a focus and evidence IDs. Validate the selection against static facts, render controlled text and cache by version. | [Semantics](deeptutor/services/code_rag/semantics.py) |
+| Recover the exact implementation | Pin the source bytes, attach metadata and verify SHA-256 and spans on readback. | [Snapshot and indexing](deeptutor/services/code_rag/indexing.py) |
+| Carry evidence through retrieval | Adapt the existing LlamaIndex loader, structured TextNode ingestion and result readback. | [Loader](deeptutor/services/rag/pipelines/llamaindex/document_loader.py) · [Ingestion](deeptutor/services/rag/pipelines/llamaindex/ingestion.py) · [Pipeline](deeptutor/services/rag/pipelines/llamaindex/pipeline.py) |
+
+RMC builds on [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor). Its Next.js/React UI, FastAPI server, Chat/Agent orchestration, model clients, index publishing and vector/BM25/RRF retrieval provide the application infrastructure. The RMC Web customization covers the project identity and welcome screen. [Change summary](CHANGES.md)
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  Web["DeepTutor Web / API"] --> Ingest["Background ingestion"]
-  Ingest --> Router["File type router"]
-  Router -->|R with RMC_RSCRIPT| AST["R AST parsing"]
-  AST --> CU["CodeUnit + CodeFact"]
-  CU --> Raw["Raw code"]
-  CU --> Sem["Constrained semantic representation"]
-  Sem --> Cache["Validated explanation cache"]
-  Cache --> Node["TextNode"]
-  Raw --> Node
-  Router -->|PDF / normal text| General["Existing parsing / splitting"]
-  General --> Node
-  Node --> Emb["Existing Embedding adapter"]
-  Emb --> KB["Separate LlamaIndex KBs / persistent indexes"]
-  Web --> Chat["Existing Chat / Agent orchestration"]
-  Chat --> RAG["Existing RAG service / retrieval"]
-  KB --> RAG
-  RAG --> Evidence["Code snapshot + hash / source-span verification"]
-  Evidence --> Msg["Existing Context / Message assembly"]
-  Msg --> LLM["Chat model"]
-  LLM --> Web
+  File["R file"] --> AST["R AST"] --> Unit["CodeUnit + CodeFact"]
+  Unit --> Raw["Raw code"]
+  Unit --> Sem["Validated semantic text"]
+  Raw --> Node["TextNode"]
+  Sem --> Node
+  Node --> Embed["Embedding"] --> Index["KB index"]
+  Unit --> Source["SHA-256 snapshot"]
+  Chat["Chat"] --> Search["Retrieval"]
+  Index --> Search
+  Search --> Read["Read original lines"]
+  Source --> Read
+  Read --> Context["Context + messages"] --> Answer["Answer + sources"]
 ```
 
-**Knowledge-base construction:** R files → parse-only R AST → function/top-level/control-region units and static facts → raw code OR constrained semantic text → TextNode → existing embedding and index publisher. Raw and semantic modes are separate KBs, not two fused recall channels in one KB.
+**Build.** Upload R → parse functions, top-level expressions and control regions → select raw code or controlled semantic text → embed and publish. Each representation uses a separate KB. PDF and normal text retain the existing pipeline.
 
-**Application:** user query → existing Chat/Agent/RAG → vector or hybrid retrieval → pinned-source readback → context/messages → answer with source events. Candidate R code is generated by the existing Chat path, not a separate generator or autonomous execution environment.
+**Ask.** Select the KB in Chat → retrieve → read the original lines → assemble context/messages → return an answer and source events. Chat can propose an edit. Running the candidate is a separate review step.
 
-## What changed
+## Run the application
 
-| RMC contribution | Code |
-|---|---|
-| R parser, source spans and stable CodeUnit identity | `deeptutor/services/code_rag/r_parser.py`, `source.py` |
-| Verified source snapshot and metadata projection | `deeptutor/services/code_rag/indexing.py` |
-| Constrained focus/evidence-ID selection, fact validation, versioned explanation cache | `deeptutor/services/code_rag/semantics.py` |
-| Package exports | `deeptutor/services/code_rag/__init__.py` |
-| Integration into existing document, embedding and retrieval pipelines | `deeptutor/services/rag/pipelines/llamaindex/{document_loader,ingestion,pipeline}.py` |
+### From source with the RMC interface
 
-Inherited: web frontend, FastAPI backend, Chat/Agent orchestration, LLM/Embedding clients, LlamaIndex indexing, vector/BM25/RRF retrieval, runtime settings and deployment machinery. RMC uses these capabilities rather than claiming them as novel implementations.
+Use a clean Python virtual environment, Node.js 22 LTS, npm and R. In PowerShell at the repository root, run the following and open the URL printed by the launcher. The upstream CLI and Python package names are retained for compatibility.
 
-Stack: Python 3.11–3.14 (as declared upstream), FastAPI, LlamaIndex, Rscript, Next.js/React/TypeScript, Docker.
+```powershell
+python -m pip install -r requirements/full.txt
+python -m pip install -e . --no-deps
+Push-Location web
+npm ci --legacy-peer-deps
+Pop-Location
+$env:RMC_RSCRIPT = "Rscript"
+python -m deeptutor_cli start --dev --no-browser
+```
 
-## Quick start
+### Backend demo with Docker
 
-The original integration was tested on a local DeepTutor v1.7.3 container, with the RMC backend mounted read-only, separate runtime volume and R installed via the image entrypoint. The following recreates that setup using the named image; a fresh-machine run of this exact release command has not yet been verified. R installation may use package mirrors. Do not mount real research data or copy credentials from other instances.
-
-From this checkout in PowerShell with Docker installed:
+The prebuilt image uses the upstream UI. This command mounts **only the RMC backend**. It follows the historical local integration setup and may contact package mirrors to install R. A clean-machine installation of these launch recipes is still unverified.
 
 ```powershell
 docker pull ghcr.io/hkuds/deeptutor:1.7.3
@@ -65,28 +112,38 @@ docker run --pull never -d --name rmc-demo -p 127.0.0.1:3792:3782 `
 docker exec rmc-demo Rscript --version
 ```
 
-Wait for startup and verify the R version (web readiness alone is insufficient). Open `http://127.0.0.1:3792`; configure your own supported Chat and Embedding providers in Settings, including the correct embedding dimension. Model providers may charge for requests. Start with the supplied synthetic examples only. Select LlamaIndex for the KB; changing embedding bindings can require rebuilding. For raw mode no semantic allowlist is required. Semantic mode needs a NEW KB and its exact internal name, source path and SHA-256 in runtime `data/rmc_code_semantics.json` before upload.
+Wait for startup, check the R version, then open `http://127.0.0.1:3792`.
+
+### Configure a synthetic KB
+
+1. In Settings, configure your Chat and Embedding providers and the matching vector dimension. Requests may cost money. Changing the embedding binding may require rebuilding.
+2. Select LlamaIndex, create a raw KB and upload [rmc-calibration.r](evaluation/n5/corpus/rmc-calibration.r). Select that KB and ask the question above.
+3. For semantic mode, create a **separate, empty** KB. Before uploading, allowlist the internal KB directory, exact canonical path and file hash in the runtime `data/rmc_code_semantics.json`. Never overwrite the raw KB's mode marker.
 
 ```json
 {"knowledge_bases":{"<new-semantic-kb-directory>":{"rmc-calibration.r":"8ce6d8f8506c1e9622d292ed5fe0b7577b3b09bef6072fed0c8c374bc73f8af5"}}}
 ```
 
-The allowlist is a data-disclosure guard, not a blanket license to send code. Use the exact uploaded canonical path; the historical upload normalized the extension to lowercase. An existing raw KB cannot be converted to semantic by overwriting its mode marker. Use an independent KB.
+The historical upload used a lowercase extension. Confirm permission before sending any code to a provider. Use the supplied synthetic data for the demo.
 
-The upstream native installation options and project notices remain available in [UPSTREAM_README.md](UPSTREAM_README.md).
+## Verification and limitations
 
-### Offline checks
+| Scope | Evidence |
+|---|---|
+| Ingestion and retrieval | Historical acceptance covered ordinary documents, structured R and a synthetic semantic KB with persistence and retrieval. |
+| Offline regression | [11 checks passed on the development baseline](evaluation/offline-tests.txt). Six parser/readback tests were repeated on the exported snapshot. Five mocked semantic tests stalled during asyncio startup in the restricted Windows environment. |
+| Candidate generation | [One reviewed candidate](evaluation/n4/STATIC_RESULT.md) passed the AST gate and nine runtime assertions in isolated R 4.4.2. |
+| Retrieval and generation benchmark | [Five synthetic files, 14 units, 12 questions, three paired tasks](evaluation/n5/RUNBOOK.md). Formal runs are pending. |
 
-From the checkout, install R and set `RMC_RSCRIPT` to its executable if not on PATH. The two dedicated test modules have no external model calls; the semantic tests mock LLM completion.
+Planned at Top-K 5: A uses ordinary chunks and raw vectors, B uses structural units and raw vectors, C uses structural units and semantic vectors, D reuses the C index with hybrid retrieval. Compare unique-evidence Recall@K, MRR, latency and failures. No performance gain has been established.
+
+### Reproduce offline checks
+
+The semantic tests mock completions. The last command block performs static checks only. For the reviewed example, see the [isolated runtime instructions](evaluation/n4/STATIC_RESULT.md#reproduce-the-isolated-check).
 
 ```powershell
-$env:RMC_RSCRIPT = "Rscript"
 python -B -m unittest discover -s tests/services -p "test_code_rag_*.py" -v
-```
 
-For the supplied candidate, a parse-only AST whitelist check can run without evaluating it:
-
-```powershell
 Push-Location evaluation/n4
 $env:RMC_STATIC_ONLY = "1"
 Rscript --vanilla test_gate.R candidate.R
@@ -94,47 +151,10 @@ Remove-Item Env:RMC_STATIC_ONLY
 Pop-Location
 ```
 
-The [isolated test instructions](evaluation/n4/STATIC_RESULT.md#reproduce-the-isolated-check) cover the reviewed synthetic candidate only. Do not run arbitrary generated code or research scripts.
-
-## Synthetic example
-
-Source (`evaluation/n5/corpus/rmc-calibration.r`, lines 3–6):
-
-```r
-rmc_calibration_gate <- function(reading, cutoff = 17L) {
-  if (reading >= cutoff) return("RMC-KITE-592")
-  "HOLD"
-}
-```
-
-CodeUnit metadata carries the source SHA-256, function identity, kind, line/column spans, parent ID and extracted static facts. For example, `cutoff = 17L` and `reading >= cutoff` are extracted static facts. Semantic mode asks the LLM to select focus and evidence IDs, then validates those IDs and renders facts in controlled text. Source recovery uses a fixed content-addressed snapshot with hash and span checks. The generated [candidate](evaluation/n4/candidate.R) changed the default to 20L while preserving the operator and labels.
-
-To try the flow in a demo KB, upload [rmc-calibration.r](evaluation/n5/corpus/rmc-calibration.r) and ask Chat the following question.
-
-> Which comparison handles equality? Cite the source file and line range, then rename the function to rmc_calibration_gate_v2 and change only the default cutoff to 20L. Preserve the caller override and both return labels. Explain what happens for NA inputs.
-
-At 19 the candidate returned HOLD. At 20 it returned RMC-KITE-592. With a caller-supplied cutoff of 17, a reading of 18 also passed. See the [recorded output](evaluation/n4/runtime-result.json) and the [two corrections to the original explanation](evaluation/n4/STATIC_RESULT.md#corrections-to-the-original-generated-explanation).
-
-## Evidence and evaluation status
-
-| Scope | Result |
-|---|---|
-| N0–N2 | Historical original-document and structured R ingestion/readback acceptance passed |
-| N3 | Historical real synthetic-R semantic indexing, persistence and retrieval accepted; raw/semantic KB example only |
-| Code-specific offline regression | [11/11 passed](evaluation/offline-tests.txt) on the development baseline with Windows R 4.4.2 and Python |
-| N4 | [Fixed synthetic candidate](evaluation/n4/STATIC_RESULT.md) passed 1 AST check and 9 runtime assertions in an isolated R 4.4.2 container |
-| N5 | Five synthetic R files parsed; 14 structural units; 12 frozen retrieval questions and three generation tasks prepared; formal A–D results pending |
-
-On the exported source snapshot, all six parser and readback tests passed again. The five mocked semantic tests could not be repeated in the Windows sandbox because Python stalled while initializing the asyncio event loop. The separate Docker run verified the synthetic calibration candidate.
-
-N5 planned groups: A ordinary splitting + raw vector, B AST splitting + raw vector, C AST splitting + semantic vector, D same C index + hybrid. All use the same corpus and Top-K=5. Metrics are unique-evidence Recall@K, MRR, latency and failure cases. See `evaluation/n5/` for the corpus, manifest, ground truth and offline scoring script. No measured performance improvement is claimed. No real research data or provider credentials are included.
-
-## Limits
-
-R only; static and syntactic facts, not complete program semantics. No automatic validation of arbitrary parameter values or execution of candidate research code. The historical candidate lacks explicit scalar/finite/NA checks, and NA comparison yields NA before `if` rejects its condition. No automatic scientific reproducibility guarantee, multi-file semantic analysis or human-review MethodUnit workbench in this release.
+The R parser captures syntactic facts. It cannot establish scientific validity or cross-file semantics. The candidate expects finite numeric scalars but does not enforce that contract. A comparison with `NA` produces `NA`, which causes an error when passed to `if`. Never run arbitrary generated code without review.
 
 ## Attribution and license
 
-Adapted from **HKUDS/DeepTutor v1.7.3**, upstream commit `4c1e000d8563c5ac3b231baaaf149dc4dc4d2406`. RMC business baseline `a889579cdaedd2ad7bb24af718fc838df9be489a` identifies the original development project; the release snapshot has its own commit after preparation.
+Adapted from [HKUDS/DeepTutor v1.7.3](https://github.com/HKUDS/DeepTutor/tree/4c1e000d8563c5ac3b231baaaf149dc4dc4d2406). RMC development baseline `a889579cdaedd2ad7bb24af718fc838df9be489a`. This public snapshot has its own history.
 
-Apache-2.0. Preserve the upstream [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), contributors, citations, and embedded notices. See original project and its contributors for all inherited capabilities.
+Apache-2.0 · [License](LICENSE) · [Notice](NOTICE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Upstream README and acknowledgements](UPSTREAM_README.md)
