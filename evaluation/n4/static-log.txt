@@ -1,0 +1,10 @@
+RMC_STATIC_ONLY=1; no candidate evaluation
+Rscript (R) version 4.4.2 (2024-10-31)
+test SHA256=1C61B5FF6A93ED786E24DC76C0E745E0E7A0791BA37E38979CA671F34643FF31
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+STATIC_AST	PASS
+ExitCode: 0

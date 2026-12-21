@@ -1,0 +1,846 @@
+[
+  {
+    "relative_path": "gate_variants.R",
+    "file_sha256": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+    "status": "ok",
+    "units": [
+      {
+        "unit_id": "f1b8d35b794a4ca42f392fc0b9e2c2e3ef9c1afc3750bb2a6089948db42cfd9d",
+        "relative_path": "gate_variants.R",
+        "file_sha256": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+        "span": {
+          "start_line": 3,
+          "start_column": 1,
+          "end_line": 6,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+        "symbol": "strict_calibration_gate",
+        "parameters": [
+          "reading",
+          "cutoff"
+        ],
+        "call_candidates": [
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "reading",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "parameter",
+            "text": "cutoff",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "default",
+            "text": "cutoff = 17L",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "reading > cutoff",
+            "line": 4,
+            "operator": ">"
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 4,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "33349d98d4e433c643fc9356ad6d48f915277fe4c4e06cad49b3aa7f190506f8",
+        "relative_path": "gate_variants.R",
+        "file_sha256": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+        "span": {
+          "start_line": 4,
+          "start_column": 3,
+          "end_line": 4,
+          "end_column": 46
+        },
+        "kind": "logic_block",
+        "parent_id": "f1b8d35b794a4ca42f392fc0b9e2c2e3ef9c1afc3750bb2a6089948db42cfd9d",
+        "source_version": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+        "symbol": null,
+        "parameters": [],
+        "call_candidates": [
+          "return"
+        ],
+        "logic_type": "if",
+        "language": "r",
+        "facts": [
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "reading > cutoff",
+            "line": 4,
+            "operator": ">"
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 4,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "6c950096c895bf0573db11065e284f2d2b203b81e7393435a3c48a56dffd07ff",
+        "relative_path": "gate_variants.R",
+        "file_sha256": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+        "span": {
+          "start_line": 9,
+          "start_column": 1,
+          "end_line": 12,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+        "symbol": "reverse_calibration_gate",
+        "parameters": [
+          "reading",
+          "cutoff"
+        ],
+        "call_candidates": [
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "reading",
+            "line": 9,
+            "operator": ""
+          },
+          {
+            "kind": "parameter",
+            "text": "cutoff",
+            "line": 9,
+            "operator": ""
+          },
+          {
+            "kind": "default",
+            "text": "cutoff = 17L",
+            "line": 9,
+            "operator": ""
+          },
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 10,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "reading < cutoff",
+            "line": 10,
+            "operator": "<"
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 10,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "a9c49d317f72490a810a6036809fb3cf865cf6af64a802bbfdd0739014a1f935",
+        "relative_path": "gate_variants.R",
+        "file_sha256": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+        "span": {
+          "start_line": 10,
+          "start_column": 3,
+          "end_line": 10,
+          "end_column": 46
+        },
+        "kind": "logic_block",
+        "parent_id": "6c950096c895bf0573db11065e284f2d2b203b81e7393435a3c48a56dffd07ff",
+        "source_version": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+        "symbol": null,
+        "parameters": [],
+        "call_candidates": [
+          "return"
+        ],
+        "logic_type": "if",
+        "language": "r",
+        "facts": [
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 10,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "reading < cutoff",
+            "line": 10,
+            "operator": "<"
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 10,
+            "operator": ""
+          }
+        ]
+      }
+    ],
+    "detail": null
+  },
+  {
+    "relative_path": "missing_policy.R",
+    "file_sha256": "3a4d05f3a75bf5785df195774b1a9cdfbf2a28a9ecd3ae0daecabd8ed95b8f51",
+    "status": "ok",
+    "units": [
+      {
+        "unit_id": "d9c119868935a956e695822dcbf3f39da77313be74ead427b84223af16921a32",
+        "relative_path": "missing_policy.R",
+        "file_sha256": "3a4d05f3a75bf5785df195774b1a9cdfbf2a28a9ecd3ae0daecabd8ed95b8f51",
+        "span": {
+          "start_line": 3,
+          "start_column": 1,
+          "end_line": 7,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "3a4d05f3a75bf5785df195774b1a9cdfbf2a28a9ecd3ae0daecabd8ed95b8f51",
+        "symbol": "skip_missing",
+        "parameters": [
+          "values"
+        ],
+        "call_candidates": [
+          "is.na",
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "values",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "is.na",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 6,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "96aae6b97f5307694f42198f6590dc0db6b47a85be62da56bec43234bd0d81fb",
+        "relative_path": "missing_policy.R",
+        "file_sha256": "3a4d05f3a75bf5785df195774b1a9cdfbf2a28a9ecd3ae0daecabd8ed95b8f51",
+        "span": {
+          "start_line": 10,
+          "start_column": 1,
+          "end_line": 14,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "3a4d05f3a75bf5785df195774b1a9cdfbf2a28a9ecd3ae0daecabd8ed95b8f51",
+        "symbol": "fill_missing",
+        "parameters": [
+          "values"
+        ],
+        "call_candidates": [
+          "is.na",
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "values",
+            "line": 10,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "is.na",
+            "line": 11,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 13,
+            "operator": ""
+          }
+        ]
+      }
+    ],
+    "detail": null
+  },
+  {
+    "relative_path": "rmc-calibration.r",
+    "file_sha256": "8ce6d8f8506c1e9622d292ed5fe0b7577b3b09bef6072fed0c8c374bc73f8af5",
+    "status": "ok",
+    "units": [
+      {
+        "unit_id": "98d8909a48733fcd64c13052161801a4741f2e80dbc77119f30cd472359b8323",
+        "relative_path": "rmc-calibration.r",
+        "file_sha256": "8ce6d8f8506c1e9622d292ed5fe0b7577b3b09bef6072fed0c8c374bc73f8af5",
+        "span": {
+          "start_line": 3,
+          "start_column": 1,
+          "end_line": 6,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "8ce6d8f8506c1e9622d292ed5fe0b7577b3b09bef6072fed0c8c374bc73f8af5",
+        "symbol": "rmc_calibration_gate",
+        "parameters": [
+          "reading",
+          "cutoff"
+        ],
+        "call_candidates": [
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "reading",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "parameter",
+            "text": "cutoff",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "default",
+            "text": "cutoff = 17L",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "reading >= cutoff",
+            "line": 4,
+            "operator": ">="
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 4,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "952ea7d5ec19b38447b7adb0ab0ded541bc5fc681f407968a4942f2e9676fda7",
+        "relative_path": "rmc-calibration.r",
+        "file_sha256": "8ce6d8f8506c1e9622d292ed5fe0b7577b3b09bef6072fed0c8c374bc73f8af5",
+        "span": {
+          "start_line": 4,
+          "start_column": 3,
+          "end_line": 4,
+          "end_column": 47
+        },
+        "kind": "logic_block",
+        "parent_id": "98d8909a48733fcd64c13052161801a4741f2e80dbc77119f30cd472359b8323",
+        "source_version": "8ce6d8f8506c1e9622d292ed5fe0b7577b3b09bef6072fed0c8c374bc73f8af5",
+        "symbol": null,
+        "parameters": [],
+        "call_candidates": [
+          "return"
+        ],
+        "logic_type": "if",
+        "language": "r",
+        "facts": [
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "reading >= cutoff",
+            "line": 4,
+            "operator": ">="
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 4,
+            "operator": ""
+          }
+        ]
+      }
+    ],
+    "detail": null
+  },
+  {
+    "relative_path": "rolling_signal.R",
+    "file_sha256": "ed1d5ac617ba7b4f88f35b14721e4e2fd1bac119e8adbc0fedf6879fabcee4fe",
+    "status": "ok",
+    "units": [
+      {
+        "unit_id": "4a1e4b1b493ab75d1ca5cb3d154965963544e726222dcb08765f6c663da2576d",
+        "relative_path": "rolling_signal.R",
+        "file_sha256": "ed1d5ac617ba7b4f88f35b14721e4e2fd1bac119e8adbc0fedf6879fabcee4fe",
+        "span": {
+          "start_line": 3,
+          "start_column": 1,
+          "end_line": 10,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "ed1d5ac617ba7b4f88f35b14721e4e2fd1bac119e8adbc0fedf6879fabcee4fe",
+        "symbol": "rolling_signal",
+        "parameters": [
+          "values",
+          "window"
+        ],
+        "call_candidates": [
+          "rep",
+          "length",
+          "seq.int",
+          "mean",
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "values",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "parameter",
+            "text": "window",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "default",
+            "text": "window = 3L",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "rep",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "length",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 5,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "length(values) >= window",
+            "line": 5,
+            "operator": ">="
+          },
+          {
+            "kind": "call",
+            "text": "length",
+            "line": 5,
+            "operator": ""
+          },
+          {
+            "kind": "control",
+            "text": "for",
+            "line": 6,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "seq.int",
+            "line": 6,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "length",
+            "line": 6,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "mean",
+            "line": 7,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 9,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "2e7e186665d3d3a9409f935dd21b3d73c754da0f5e1be061cfd7176fd8ebd01e",
+        "relative_path": "rolling_signal.R",
+        "file_sha256": "ed1d5ac617ba7b4f88f35b14721e4e2fd1bac119e8adbc0fedf6879fabcee4fe",
+        "span": {
+          "start_line": 5,
+          "start_column": 3,
+          "end_line": 8,
+          "end_column": 7
+        },
+        "kind": "logic_block",
+        "parent_id": "4a1e4b1b493ab75d1ca5cb3d154965963544e726222dcb08765f6c663da2576d",
+        "source_version": "ed1d5ac617ba7b4f88f35b14721e4e2fd1bac119e8adbc0fedf6879fabcee4fe",
+        "symbol": null,
+        "parameters": [],
+        "call_candidates": [
+          "length",
+          "seq.int",
+          "mean"
+        ],
+        "logic_type": "if",
+        "language": "r",
+        "facts": [
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 5,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "length(values) >= window",
+            "line": 5,
+            "operator": ">="
+          },
+          {
+            "kind": "call",
+            "text": "length",
+            "line": 5,
+            "operator": ""
+          },
+          {
+            "kind": "control",
+            "text": "for",
+            "line": 6,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "seq.int",
+            "line": 6,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "length",
+            "line": 6,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "mean",
+            "line": 7,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "10c49a35e326afa471e7351dd00139e1ba74afd22a8beffeb1049b9d058e5237",
+        "relative_path": "rolling_signal.R",
+        "file_sha256": "ed1d5ac617ba7b4f88f35b14721e4e2fd1bac119e8adbc0fedf6879fabcee4fe",
+        "span": {
+          "start_line": 13,
+          "start_column": 1,
+          "end_line": 17,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "ed1d5ac617ba7b4f88f35b14721e4e2fd1bac119e8adbc0fedf6879fabcee4fe",
+        "symbol": "full_signal",
+        "parameters": [
+          "values",
+          "window"
+        ],
+        "call_candidates": [
+          "rep",
+          "mean",
+          "length",
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "values",
+            "line": 13,
+            "operator": ""
+          },
+          {
+            "kind": "parameter",
+            "text": "window",
+            "line": 13,
+            "operator": ""
+          },
+          {
+            "kind": "default",
+            "text": "window = 3L",
+            "line": 13,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "rep",
+            "line": 14,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "mean",
+            "line": 14,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "length",
+            "line": 14,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 15,
+            "operator": ""
+          }
+        ]
+      }
+    ],
+    "detail": null
+  },
+  {
+    "relative_path": "runoff_index.R",
+    "file_sha256": "b12c2184bbcdbfb588599cdf59dfba4e0ded49f44f87e4e020bba36fb130603d",
+    "status": "ok",
+    "units": [
+      {
+        "unit_id": "20e406a5ea519d3a856906bbca14f13b1964fccc5a1312a853308cdc7844aceb",
+        "relative_path": "runoff_index.R",
+        "file_sha256": "b12c2184bbcdbfb588599cdf59dfba4e0ded49f44f87e4e020bba36fb130603d",
+        "span": {
+          "start_line": 3,
+          "start_column": 1,
+          "end_line": 8,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "b12c2184bbcdbfb588599cdf59dfba4e0ded49f44f87e4e020bba36fb130603d",
+        "symbol": "safe_runoff_ratio",
+        "parameters": [
+          "runoff",
+          "precipitation"
+        ],
+        "call_candidates": [
+          "is.na",
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "runoff",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "parameter",
+            "text": "precipitation",
+            "line": 3,
+            "operator": ""
+          },
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "is.na",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "precipitation <= 0",
+            "line": 4,
+            "operator": "<="
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 6,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "5cd3452bdacaa43aba9e1492aeecbaf950e396cace747796d427a8eb12d57a20",
+        "relative_path": "runoff_index.R",
+        "file_sha256": "b12c2184bbcdbfb588599cdf59dfba4e0ded49f44f87e4e020bba36fb130603d",
+        "span": {
+          "start_line": 4,
+          "start_column": 3,
+          "end_line": 4,
+          "end_column": 66
+        },
+        "kind": "logic_block",
+        "parent_id": "20e406a5ea519d3a856906bbca14f13b1964fccc5a1312a853308cdc7844aceb",
+        "source_version": "b12c2184bbcdbfb588599cdf59dfba4e0ded49f44f87e4e020bba36fb130603d",
+        "symbol": null,
+        "parameters": [],
+        "call_candidates": [
+          "is.na",
+          "return"
+        ],
+        "logic_type": "if",
+        "language": "r",
+        "facts": [
+          {
+            "kind": "control",
+            "text": "if",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "is.na",
+            "line": 4,
+            "operator": ""
+          },
+          {
+            "kind": "comparison",
+            "text": "precipitation <= 0",
+            "line": 4,
+            "operator": "<="
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 4,
+            "operator": ""
+          }
+        ]
+      },
+      {
+        "unit_id": "f964cf26b37f38cc0145a84d129a5da7bc3ad94c2d417fbbb0705690e006e6dc",
+        "relative_path": "runoff_index.R",
+        "file_sha256": "b12c2184bbcdbfb588599cdf59dfba4e0ded49f44f87e4e020bba36fb130603d",
+        "span": {
+          "start_line": 11,
+          "start_column": 1,
+          "end_line": 15,
+          "end_column": 1
+        },
+        "kind": "function",
+        "parent_id": null,
+        "source_version": "b12c2184bbcdbfb588599cdf59dfba4e0ded49f44f87e4e020bba36fb130603d",
+        "symbol": "unguarded_runoff_ratio",
+        "parameters": [
+          "runoff",
+          "precipitation"
+        ],
+        "call_candidates": [
+          "return"
+        ],
+        "logic_type": null,
+        "language": "r",
+        "facts": [
+          {
+            "kind": "parameter",
+            "text": "runoff",
+            "line": 11,
+            "operator": ""
+          },
+          {
+            "kind": "parameter",
+            "text": "precipitation",
+            "line": 11,
+            "operator": ""
+          },
+          {
+            "kind": "call",
+            "text": "return",
+            "line": 13,
+            "operator": ""
+          }
+        ]
+      }
+    ],
+    "detail": null
+  }
+]

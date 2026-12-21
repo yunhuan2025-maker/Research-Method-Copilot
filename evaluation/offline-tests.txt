@@ -1,0 +1,21 @@
+Command: python -B -m unittest discover -s tests/services -p test_code_rag_*.py -v
+Rscript version: 4.4.2 (Windows)
+Business commit: a889579cdaedd2ad7bb24af718fc838df9be489a
+Scope: offline parser/readback and mocked semantics only
+test_assignment_forms_and_parse_only (test_code_rag_r_parser.TestRParser.test_assignment_forms_and_parse_only) ... ok
+test_comments_bom_and_unsupported_encoding (test_code_rag_r_parser.TestRParser.test_comments_bom_and_unsupported_encoding) ... ok
+test_functions_controls_and_source_spans (test_code_rag_r_parser.TestRParser.test_functions_controls_and_source_spans) ... ok
+test_index_metadata_reads_pinned_snapshot (test_code_rag_r_parser.TestRParser.test_index_metadata_reads_pinned_snapshot) ... ok
+test_malformed_source_and_changed_file_are_rejected (test_code_rag_r_parser.TestRParser.test_malformed_source_and_changed_file_are_rejected) ... ok
+test_rejects_outside_paths_and_reports_unavailable_parser (test_code_rag_r_parser.TestRParser.test_rejects_outside_paths_and_reports_unavailable_parser) ... ok
+test_legacy_raw_snapshot_prevents_switching_representation (test_code_rag_semantics.TestCodeSemantics.test_legacy_raw_snapshot_prevents_switching_representation) ... ok
+test_raw_and_semantic_cannot_mix_in_one_kb (test_code_rag_semantics.TestCodeSemantics.test_raw_and_semantic_cannot_mix_in_one_kb) ... ok
+test_rejects_unverified_claims_without_caching (test_code_rag_semantics.TestCodeSemantics.test_rejects_unverified_claims_without_caching) ... ok
+test_unapproved_digest_fails_before_loading_model (test_code_rag_semantics.TestCodeSemantics.test_unapproved_digest_fails_before_loading_model) ... ok
+test_verified_evidence_and_concurrent_cache (test_code_rag_semantics.TestCodeSemantics.test_verified_evidence_and_concurrent_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.982s
+
+OK
+ExitCode: 0

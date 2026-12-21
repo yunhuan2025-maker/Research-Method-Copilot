@@ -1,0 +1,12 @@
+{"query_id":"Q01","query":"What is the default cutoff of rmc_calibration_gate?","answerable":true,"expected_evidence":[{"target_id":"Q01-T1","path":"rmc-calibration.r","required_lines":[[3,3]]}]}
+{"query_id":"Q02","query":"What label does rmc_calibration_gate return for a reading exactly at its cutoff?","answerable":true,"expected_evidence":[{"target_id":"Q02-T1","path":"rmc-calibration.r","required_lines":[[4,4]]}]}
+{"query_id":"Q03","query":"What happens one below the default cutoff in rmc_calibration_gate, and why?","answerable":true,"expected_evidence":[{"target_id":"Q03-T1","path":"rmc-calibration.r","required_lines":[[3,3],[4,4],[5,5]]}]}
+{"query_id":"Q04","query":"Which similar gate requires strictly greater than the cutoff?","answerable":true,"expected_evidence":[{"target_id":"Q04-T1","path":"gate_variants.R","required_lines":[[4,4]]}]}
+{"query_id":"Q05","query":"Find the gate that passes readings below rather than above the cutoff.","answerable":true,"expected_evidence":[{"target_id":"Q05-T1","path":"gate_variants.R","required_lines":[[10,10]]}]}
+{"query_id":"Q06","query":"Where is the zero-denominator protection in the runoff ratio implementation?","answerable":true,"expected_evidence":[{"target_id":"Q06-T1","path":"runoff_index.R","required_lines":[[4,4]]}]}
+{"query_id":"Q07","query":"What inputs and expression does the protected runoff ratio use?","answerable":true,"expected_evidence":[{"target_id":"Q07-T1","path":"runoff_index.R","required_lines":[[3,3],[5,6]]}]}
+{"query_id":"Q08","query":"What is the default window for rolling_signal?","answerable":true,"expected_evidence":[{"target_id":"Q08-T1","path":"rolling_signal.R","required_lines":[[3,3]]}]}
+{"query_id":"Q09","query":"Locate the actual sliding-window iteration and mean calculation, rather than a global mean.","answerable":true,"expected_evidence":[{"target_id":"Q09-T1","path":"rolling_signal.R","required_lines":[[5,8]]}]}
+{"query_id":"Q10","query":"Locate both explicit missing-value treatments.","answerable":true,"expected_evidence":[{"target_id":"Q10-T1","path":"missing_policy.R","required_lines":[[4,5]]},{"target_id":"Q10-T2","path":"missing_policy.R","required_lines":[[11,12]]}]}
+{"query_id":"Q11","query":"What physical unit does reading in rmc_calibration_gate use?","answerable":false,"expected_evidence":[]}
+{"query_id":"Q12","query":"Which time zone does rolling_signal's rolling window use?","answerable":false,"expected_evidence":[]}

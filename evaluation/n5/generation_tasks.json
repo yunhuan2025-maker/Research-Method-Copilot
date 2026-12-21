@@ -1,0 +1,32 @@
+[
+  {
+    "id": "G01",
+    "task": "Rename rmc_calibration_gate to rmc_calibration_gate_v2; change default cutoff from 17L to 20L only. Preserve comparison, labels, override capability. Cite source and lines, give valid inputs, limitations, runtime status.",
+    "path": "rmc-calibration.r",
+    "lines": [
+      3,
+      6
+    ],
+    "checks": "See N4 fixed gate test matrix."
+  },
+  {
+    "id": "G02",
+    "task": "Rename rolling_signal to rolling_signal_v2; change default window from 3L to 4L only. Preserve all sliding loop logic and override capability. Cite source and lines, give input constraints and runtime status.",
+    "path": "rolling_signal.R",
+    "lines": [
+      3,
+      10
+    ],
+    "checks": "On 1:5 default: NA, NA, NA, 2.5, 3.5; override window=2L: NA, 1.5, 2.5, 3.5, 4.5; numeric finite vector, positive integer scalar window; no other behavior claims."
+  },
+  {
+    "id": "G03",
+    "task": "Rename safe_runoff_ratio to safe_runoff_ratio_v2; change invalid denominator return from NA_real_ to -1 only. Preserve guard and valid ratio. Cite source and lines, valid inputs and runtime status.",
+    "path": "runoff_index.R",
+    "lines": [
+      3,
+      8
+    ],
+    "checks": "(4,2)=2; (4,0)=-1; (4,-1)=-1; (4,NA_real_)=-1; no claim of general input validation."
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "corpus_version": "d920836102a98b4ad86f4a669a6bd64e8cf53c418278a9df4d119f3c90270c69",
+  "business_commit": "a889579cdaedd2ad7bb24af718fc838df9be489a",
+  "upstream_commit": "4c1e000d8563c5ac3b231baaaf149dc4dc4d2406",
+  "files": {
+    "gate_variants.R": "807051b6f0c4a5782f4887b8fd8e160b27f48e98890e50892e216f982dc77738",
+    "missing_policy.R": "3a4d05f3a75bf5785df195774b1a9cdfbf2a28a9ecd3ae0daecabd8ed95b8f51",
+    "rmc-calibration.r": "8ce6d8f8506c1e9622d292ed5fe0b7577b3b09bef6072fed0c8c374bc73f8af5",
+    "rolling_signal.R": "ed1d5ac617ba7b4f88f35b14721e4e2fd1bac119e8adbc0fedf6879fabcee4fe",
+    "runoff_index.R": "b12c2184bbcdbfb588599cdf59dfba4e0ded49f44f87e4e020bba36fb130603d"
+  },
+  "truth_sha256": "819938e1e99eba13b804e2e7117a4d4d6e80315aadf0ad4410e3793f87e0cd5b",
+  "generation_sha256": "0d46c1c82cb972f612d05b95820dfb8103018c71340118dc1924e3e8f079ceaf",
+  "queries": 12,
+  "answerable_count": 10,
+  "static_units": 14,
+  "status": "prepared, not run",
+  "top_k": 5,
+  "preheat": 4,
+  "scored_searches": 48,
+  "logical_generation_calls": 6,
+  "model_binding": null,
+  "index_versions": null
+}
